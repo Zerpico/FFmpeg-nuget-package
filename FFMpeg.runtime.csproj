@@ -4,6 +4,9 @@
     <NoBuild>true</NoBuild>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <NuspecFile>FFMpeg.runtime.nuspec</NuspecFile>
+    <PackageVersion Condition="'$(PackageVersion)' == ''">8.1.3</PackageVersion>
+    <NuspecProperties>version=$(PackageVersion)</NuspecProperties>
+    <NuspecBasePath>$(MSBuildProjectDirectory)</NuspecBasePath>
     <PackageIcon>icon.png</PackageIcon>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>

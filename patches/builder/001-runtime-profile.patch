@@ -1,0 +1,27 @@
+--- a/builder/build.sh
++++ b/builder/build.sh
+@@ -33,6 +33,7 @@
+     FF_LIBS+=" $(get_output $script libs)"
+ done
+ 
++ffbuild_apply_profile
+ FF_CONFIGURE="$(xargs <<< "$FF_CONFIGURE")"
+ FF_CFLAGS="$(xargs <<< "$FF_CFLAGS")"
+ FF_CXXFLAGS="$(xargs <<< "$FF_CXXFLAGS")"
+@@ -80,7 +81,7 @@
+ 
+ [[ -t 1 ]] && TTY_ARG="-t" || TTY_ARG=""
+ 
+-docker run --rm -i $TTY_ARG "${UIDARGS[@]}" -v $PWD/ffbuild:/ffbuild -v "$BUILD_SCRIPT":/build.sh "$IMAGE" bash /build.sh
++docker run --rm -i $TTY_ARG "${UIDARGS[@]}" -v $PWD/ffbuild:/ffbuild -v "$BUILD_SCRIPT":/build.sh -v "$PWD/util":/runtime-util:ro "$IMAGE" bash /build.sh
+ 
+ mkdir -p artifacts
+ ARTIFACTS_PATH="$PWD/artifacts"
+--- a/builder/util/vars.sh
++++ b/builder/util/vars.sh
+@@ -96,3 +96,5 @@
+ ffbuild_unlibs() {
+     return 0
+ }
++
++source "$(dirname "${BASH_SOURCE[0]}")/runtime-profile.sh"

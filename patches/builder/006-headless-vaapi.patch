@@ -1,0 +1,39 @@
+--- a/builder/scripts.d/50-vaapi/50-libva.sh
++++ b/builder/scripts.d/50-vaapi/50-libva.sh
+@@ -15,8 +15,6 @@
+     # This works around an issue of our libxcb-dri3 implib-wrapper not exporting data symbols.
+     # Under normal circumstances, this would break horribly.
+     # But we only want to generate another import lib for libva, so it doesn't matter.
+-    echo "#include <xcb/xcbext.h>" >> va/x11/va_dri3.c
+-    echo "xcb_extension_t xcb_dri3_id;" >> va/x11/va_dri3.c
+ 
+     # Allow to actually toggle static linking
+     sed -i "s/shared_library/library/g" va/meson.build
+@@ -36,7 +34,7 @@
+             --sysconfdir="/etc"
+             -Ddriverdir="/usr/lib/x86_64-linux-gnu/dri"
+             -Ddisable_drm=false
+-            -Dwith_x11=yes
++            -Dwith_x11=no
+             -Dwith_glx=no
+             -Dwith_wayland=no
+         )
+@@ -47,7 +45,7 @@
+             --sysconfdir="/etc"
+             -Ddriverdir="/usr/lib/aarch64-linux-gnu/dri"
+             -Ddisable_drm=false
+-            -Dwith_x11=yes
++            -Dwith_x11=no
+             -Dwith_glx=no
+             -Dwith_wayland=no
+         )
+@@ -66,8 +64,7 @@
+     if [[ $TARGET == linux* ]]; then
+         gen-implib "$FFBUILD_PREFIX"/lib/{libva.so.2,libva.a}
+         gen-implib "$FFBUILD_PREFIX"/lib/{libva-drm.so.2,libva-drm.a}
+-        gen-implib "$FFBUILD_PREFIX"/lib/{libva-x11.so.2,libva-x11.a}
+-        rm "$FFBUILD_PREFIX"/lib/libva{,-drm,-x11}.so*
++        rm "$FFBUILD_PREFIX"/lib/libva{,-drm}.so*
+ 
+         echo "Libs: -ldl" >> "$FFBUILD_PREFIX"/lib/pkgconfig/libva.pc
+     fi

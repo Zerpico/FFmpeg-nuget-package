@@ -1,0 +1,24 @@
+--- a/builder/generate.sh
++++ b/builder/generate.sh
+@@ -64,8 +64,20 @@
+         (
+             SELF="$SCRIPT"
+             SELFLAYER="$(layername "$STAGE")"
++            if [[ -d "$STAGE" ]]; then
++                group_enabled=false
++                for recipe in "$STAGE"/??-*; do
++                    if (source "$recipe"; ffbuild_enabled); then
++                        group_enabled=true
++                        break
++                    fi
++                done
++                "$group_enabled" || exit 0
++            fi
+             source "$SCRIPT"
+-            ffbuild_enabled || exit 0
++            if [[ -f "$STAGE" ]]; then
++                ffbuild_enabled || exit 0
++            fi
+             ffbuild_dockerlayer || exit $?
+             TODF="Dockerfile.final" PREVLAYER="__PREVLAYER__" \
+                 ffbuild_dockerfinal || exit $?

@@ -1,0 +1,36 @@
+--- a/builder/scripts.d/50-x265.sh
++++ b/builder/scripts.d/50-x265.sh
+@@ -24,7 +24,7 @@
+         -DENABLE_SHARED=OFF
+         -DENABLE_CLI=OFF
+         -DCMAKE_ASM_NASM_FLAGS=-w-macro-params-legacy
+-        -DENABLE_ALPHA=ON
++        -DENABLE_ALPHA=OFF
+     )
+ 
+     if [[ $TARGET != mac* ]]; then
+@@ -33,11 +33,11 @@
+         )
+     fi
+ 
+-    if [[ $TARGET != *32 ]]; then
++    if false; then # Multibit encoding disabled for cameras
+         mkdir 8bit 10bit 12bit
+-        cmake "${common_config[@]}" -DHIGH_BIT_DEPTH=ON -DEXPORT_C_API=OFF -DENABLE_HDR10_PLUS=ON -DMAIN12=ON -S source -B 12bit &
+-        cmake "${common_config[@]}" -DHIGH_BIT_DEPTH=ON -DEXPORT_C_API=OFF -DENABLE_HDR10_PLUS=ON -S source -B 10bit &
+-        cmake "${common_config[@]}" -DEXTRA_LIB="x265_main10.a;x265_main12.a" -DEXTRA_LINK_FLAGS=-L. -DLINKED_10BIT=ON -DLINKED_12BIT=ON -S source -B 8bit &
++        cmake "${common_config[@]}" -DHIGH_BIT_DEPTH=OFF -DEXPORT_C_API=OFF -DENABLE_HDR10_PLUS=OFF -DMAIN12=OFF -S source -B 12bit &
++        cmake "${common_config[@]}" -DHIGH_BIT_DEPTH=OFF -DEXPORT_C_API=OFF -DENABLE_HDR10_PLUS=OFF -S source -B 10bit &
++        cmake "${common_config[@]}" -DEXTRA_LIB="x265_main10.a;x265_main12.a" -DEXTRA_LINK_FLAGS=-L. -DLINKED_10BIT=OFF -DLINKED_12BIT=OFF -S source -B 8bit &
+         wait
+ 
+         cat >Makefile <<"EOF"
+@@ -62,8 +62,6 @@
+         ${FFBUILD_CROSS_PREFIX}ar -M <<EOF
+ CREATE libx265.a
+ ADDLIB libx265_main.a
+-ADDLIB libx265_main10.a
+-ADDLIB libx265_main12.a
+ SAVE
+ END
+ EOF

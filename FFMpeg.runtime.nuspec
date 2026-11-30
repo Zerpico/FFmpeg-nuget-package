@@ -2,46 +2,54 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
     <metadata>
         <id>FFMpeg.runtime</id>
-        <version>7.1.3</version>
-        <title>FFMpeg native bindings for linux, windows</title>
+        <version>$version$</version>
+        <title>FFMpeg native bindings for linux, windows, arm64</title>
         <authors>zerpico</authors>
         <icon>icon.png</icon>
-		<readme>README.md</readme>
-		<license type="file">LICENSE</license>
+        <readme>README.md</readme>
+        <license type="file">LICENSE</license>
         <projectUrl>https://github.com/Zerpico/FFmpeg-nuget-package</projectUrl>
-        <description>Native library ffmpeg for compress and decompress</description>       
-        <releaseNotes></releaseNotes>       
-        <tags>FFMpeg runtime native codec Win Windows Linux lin</tags>
+        <description>Native library ffmpeg for compress and decompress</description>
+        <releaseNotes></releaseNotes>
+        <tags>FFMpeg runtime native codec Win Windows Linux lin arm64</tags>
         <repository type="git" url="https://github.com/Zerpico/FFmpeg-nuget-package.git" />
         <dependencies>
             <group targetFramework="netstandard2.0"></group>
-        </dependencies>		
+        </dependencies>
         <frameworkAssemblies>
         </frameworkAssemblies>
     </metadata>
-    <files> 
+    <files>
         <file src="_._" target="lib/netstandard2.0/_._" />
         <file src="icon.png" target="icon.png" />
         <file src="LICENSE" target="LICENSE" />
         <file src="README.md" target="README.md" />
 
-        <file src="win64/bin/avcodec-61.dll" target="runtimes/win-x64/native" />
-        <file src="win64/bin/avdevice-61.dll" target="runtimes/win-x64/native" />
-		<file src="win64/bin/avfilter-10.dll" target="runtimes/win-x64/native" />
-        <file src="win64/bin/avformat-61.dll" target="runtimes/win-x64/native" />
-        <file src="win64/bin/avutil-59.dll" target="runtimes/win-x64/native" />
-        <file src="win64/bin/postproc-58.dll" target="runtimes/win-x64/native" />
-        <file src="win64/bin/swresample-5.dll" target="runtimes/win-x64/native" />
-        <file src="win64/bin/swscale-8.dll" target="runtimes/win-x64/native" />
-		
-        <file src="linux64/lib/libavcodec.so.61" target="runtimes/linux-x64/native" />
-        <file src="linux64/lib/libavdevice.so.61" target="runtimes/linux-x64/native" />
-        <file src="linux64/lib/libavfilter.so.10" target="runtimes/linux-x64/native" />
-        <file src="linux64/lib/libavformat.so.61" target="runtimes/linux-x64/native" />
-        <file src="linux64/lib/libavutil.so.59" target="runtimes/linux-x64/native" />
-        <file src="linux64/lib/libpostproc.so.58" target="runtimes/linux-x64/native" />
-        <file src="linux64/lib/libswresample.so.5" target="runtimes/linux-x64/native" />
-        <file src="linux64/lib/libswscale.so.8" target="runtimes/linux-x64/native" />
-    </files>
+        <file src="artifacts/win-x64/native/avcodec-62.dll" target="runtimes/win-x64/native" />
+        <file src="artifacts/win-x64/native/avdevice-62.dll" target="runtimes/win-x64/native" />
+        <file src="artifacts/win-x64/native/avfilter-11.dll" target="runtimes/win-x64/native" />
+        <file src="artifacts/win-x64/native/avformat-62.dll" target="runtimes/win-x64/native" />
+        <file src="artifacts/win-x64/native/avutil-60.dll" target="runtimes/win-x64/native" />
+        <file src="artifacts/win-x64/native/swresample-6.dll" target="runtimes/win-x64/native" />
+        <file src="artifacts/win-x64/native/swscale-9.dll" target="runtimes/win-x64/native" />
 
+        <file src="artifacts/linux-x64/native/libavcodec.so.62" target="runtimes/linux-x64/native" />
+        <file src="artifacts/linux-x64/native/libavdevice.so.62" target="runtimes/linux-x64/native" />
+        <file src="artifacts/linux-x64/native/libavfilter.so.11" target="runtimes/linux-x64/native" />
+        <file src="artifacts/linux-x64/native/libavformat.so.62" target="runtimes/linux-x64/native" />
+        <file src="artifacts/linux-x64/native/libavutil.so.60" target="runtimes/linux-x64/native" />
+        <file src="artifacts/linux-x64/native/libswresample.so.6" target="runtimes/linux-x64/native" />
+        <file src="artifacts/linux-x64/native/libswscale.so.9" target="runtimes/linux-x64/native" />
+
+        <file src="artifacts/linux-arm64/native/libavcodec.so.62" target="runtimes/linux-arm64/native" />
+        <file src="artifacts/linux-arm64/native/libavdevice.so.62" target="runtimes/linux-arm64/native" />
+        <file src="artifacts/linux-arm64/native/libavfilter.so.11" target="runtimes/linux-arm64/native" />
+        <file src="artifacts/linux-arm64/native/libavformat.so.62" target="runtimes/linux-arm64/native" />
+        <file src="artifacts/linux-arm64/native/libavutil.so.60" target="runtimes/linux-arm64/native" />
+        <file src="artifacts/linux-arm64/native/libswresample.so.6" target="runtimes/linux-arm64/native" />
+        <file src="artifacts/linux-arm64/native/libswscale.so.9" target="runtimes/linux-arm64/native" />
+
+        <file src="artifacts/**/licenses/**/*" target="third-party" />
+        <file src="artifacts/**/build-info.json" target="build-info" />
+    </files>
 </package>

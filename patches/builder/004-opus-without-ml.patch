@@ -1,0 +1,23 @@
+--- a/builder/scripts.d/50-libopus.sh
++++ b/builder/scripts.d/50-libopus.sh
+@@ -11,13 +11,19 @@
+     git-mini-clone "$SCRIPT_REPO" "$SCRIPT_COMMIT" opus
+     cd opus
+ 
+-    ./autogen.sh
++    # No neural models are needed with the ML features disabled.
++    autoreconf -isf
+ 
+     local myconf=(
+         --prefix="$FFBUILD_PREFIX"
+         --disable-shared
+         --enable-static
+         --disable-extra-programs
++        --disable-dred
++        --disable-deep-plc
++        --disable-osce
++        --disable-osce-training-data
++        --disable-lossgen
+     )
+ 
+     if [[ $TARGET == win* || $TARGET == linux* ]]; then

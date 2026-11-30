@@ -51,3 +51,6 @@ bld/
 .vscode/
 win64/
 linux64/
+.work/
+artifacts/
+publish/
